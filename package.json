@@ -1,0 +1,35 @@
+{
+  "name": "ait-agent",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "AIT agent runtime — CoreGateway (ait-core Node API) + command orchestration + AAP v1 HTTP/SSE service. Runtime-agnostic: LLM runtimes plug in as adapter modules (see AIT_AGENT_ADAPTER_MODULES); the pi runtime ships separately as ait-pi.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AIT-Squad/ait-agent.git"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "bin": {
+    "ait-agent": "bin/ait-agent.mjs"
+  },
+  "files": [
+    "bin",
+    "src",
+    "PROTOCOL.md",
+    "docs"
+  ],
+  "scripts": {
+    "start": "node bin/ait-agent.mjs",
+    "test": "node --test test/*.test.mjs",
+    "test:e2e": "node --test --test-concurrency=1 test/e2e/*.test.mjs"
+  },
+  "dependencies": {
+    "ait-core": "file:../ait-core"
+  },
+  "engines": {
+    "node": ">=22.19"
+  }
+}
